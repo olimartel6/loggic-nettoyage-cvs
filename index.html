@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nettoyage CVS | Service de nettoyage professionnel à Québec</title>
+<meta name="description" content="Nettoyage CVS offre des services de ménage résidentiel, entretien commercial et nettoyage après construction à Québec. Soumission gratuite. Appelez 418 263-1523.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #7c856d;
+  --primary-light: #8a9379;
+  --cta: #7c856d;
+  --cta-hover: #5f6854;
+  --bg-dark: #0F172A;
+  --bg-card: #1E293B;
+  --bg-card-hover: #263548;
+  --text-white: #FFFFFF;
+  --text-slate-100: #F1F5F9;
+  --text-slate-300: #CBD5E1;
+  --text-slate-400: #94A3B8;
+  --text-slate-500: #64748B;
+  --border-subtle: rgba(255,255,255,0.06);
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-lg: 0 20px 40px rgba(0,0,0,0.3);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-slate-100);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .container { padding: 0 32px; }
+}
+
+@media (min-width: 1440px) {
+  .container { max-width: 1280px; }
+}
+
+/* ─── Focus States ─── */
+*:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  min-height: 48px;
+  padding: 14px 28px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.btn-cta {
+  background: var(--cta);
+  color: var(--text-white);
+  box-shadow: 0 4px 14px rgba(124,133,109,0.4);
+}
+
+.btn-cta:hover, .btn-cta:focus-visible {
+  background: var(--cta-hover);
+  box-shadow: 0 6px 20px rgba(124,133,109,0.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-white);
+  border: 2px solid rgba(255,255,255,0.25);
+}
+
+.btn-outline:hover, .btn-outline:focus-visible {
+  border-color: var(--primary-light);
+  background: rgba(124,133,109,0.08);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--text-white);
+  box-shadow: 0 4px 14px rgba(124,133,109,0.35);
+}
+
+.btn-primary:hover, .btn-primary:focus-visible {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(124,133,109,0.45);
+}
+
+/* ─── Fade-in Animation ─── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-delay-1 { transition-delay: 0.1s; }
+.fade-in-delay-2 { transition-delay: 0.2s; }
+.fade-in-delay-3 { transition-delay: 0.3s; }
+.fade-in-delay-4 { transition-delay: 0.4s; }
+
+/* ─── Section Shared ─── */
+.section {
+  padding: 80px 0;
+}
+
+@media (min-width: 768px) {
+  .section { padding: 100px 0; }
+}
+
+@media (min-width: 1024px) {
+  .section { padding: 120px 0; }
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary-light);
+  margin-bottom: 16px;
+}
+
+.section-label svg {
+  width: 16px;
+  height: 16px;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 1.0625rem;
+  color: var(--text-slate-400);
+  max-width: 560px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-header .section-subtitle {
+  margin: 0 auto;
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  transition: all var(--transition);
+}
+
+.nav.scrolled {
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 0;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.nav-logo svg {
+  width: 32px;
+  height: 32px;
+  color: var(--primary-light);
+}
+
+.nav-links {
+  display: none;
+  list-style: none;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .nav-links { display: flex; }
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-slate-300);
+  transition: color var(--transition);
+  cursor: pointer;
+}
+
+.nav-links a:hover {
+  color: var(--text-white);
+}
+
+.nav-cta {
+  font-size: 0.875rem !important;
+  padding: 10px 20px !important;
+  min-height: 44px !important;
+}
+
+.nav-phone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--primary-light);
+  font-size: 0.9375rem;
+}
+
+.nav-phone svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.92) 0%,
+    rgba(15, 23, 42, 0.78) 40%,
+    rgba(15, 23, 42, 0.65) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding-top: 100px;
+  padding-bottom: 60px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(124, 133, 109, 0.15);
+  border: 1px solid rgba(124, 133, 109, 0.25);
+  color: var(--primary-light);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+
+.hero-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-white);
+  margin-bottom: 20px;
+}
+
+.hero h1 .accent {
+  color: var(--primary-light);
+}
+
+.hero-tagline {
+  font-size: clamp(1.125rem, 2.5vw, 1.3125rem);
+  color: var(--text-slate-300);
+  line-height: 1.6;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.hero-stat-label {
+  font-size: 0.8125rem;
+  color: var(--text-slate-400);
+  font-weight: 500;
+}
+
+/* ─── SERVICES ─── */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.service-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.service-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(124,133,109,0.15);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius);
+  background: rgba(124, 133, 109, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--primary-light);
+}
+
+.service-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.service-card h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  font-size: 0.9375rem;
+  color: var(--text-slate-400);
+  line-height: 1.65;
+}
+
+/* last two cards span full width on 3-col */
+@media (min-width: 1024px) {
+  .services-grid .service-card:nth-child(4) {
+    grid-column: 1 / 2;
+  }
+  .services-grid .service-card:nth-child(5) {
+    grid-column: 2 / 3;
+  }
+}
+
+/* ─── WHY US ─── */
+.why-section {
+  background: linear-gradient(180deg, rgba(124,133,109,0.04) 0%, transparent 100%);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .why-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.why-card {
+  text-align: center;
+  padding: 36px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition);
+}
+
+.why-card:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.why-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(124, 133, 109, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: var(--primary-light);
+}
+
+.why-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.why-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 8px;
+}
+
+.why-card p {
+  font-size: 0.875rem;
+  color: var(--text-slate-400);
+  line-height: 1.6;
+}
+
+/* ─── PROCESS ─── */
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .process-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+.process-connector {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .process-connector {
+    display: block;
+    position: absolute;
+    top: 56px;
+    left: calc(33.33% + 8px);
+    right: calc(33.33% + 8px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    opacity: 0.3;
+  }
+}
+
+.process-step {
+  text-align: center;
+  position: relative;
+}
+
+.process-number {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: var(--text-white);
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 16px rgba(124,133,109,0.3);
+}
+
+.process-step h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 8px;
+}
+
+.process-step p {
+  font-size: 0.9375rem;
+  color: var(--text-slate-400);
+  line-height: 1.6;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* ─── CTA SECTION ─── */
+.cta-section {
+  background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(124,133,109,0.06) 100%);
+}
+
+.cta-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .cta-wrapper { grid-template-columns: 1fr 1fr; gap: 64px; }
+}
+
+.cta-info h2 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.cta-info > p {
+  font-size: 1.0625rem;
+  color: var(--text-slate-400);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.cta-phone-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.cta-phone-block:hover {
+  border-color: rgba(124,133,109,0.2);
+  background: var(--bg-card-hover);
+}
+
+.cta-phone-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border-radius: 50%;
+  background: rgba(124,133,109,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-light);
+}
+
+.cta-phone-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cta-phone-label {
+  font-size: 0.8125rem;
+  color: var(--text-slate-400);
+  margin-bottom: 2px;
+}
+
+.cta-phone-number {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--primary-light);
+}
+
+.cta-perks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cta-perks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  color: var(--text-slate-300);
+}
+
+.cta-perks li svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  color: var(--primary-light);
+}
+
+/* ─── FORM ─── */
+.contact-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+}
+
+@media (min-width: 768px) {
+  .contact-form { padding: 40px 36px; }
+}
+
+.contact-form h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-slate-300);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  background: var(--bg-dark);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--text-white);
+  transition: border-color var(--transition);
+  min-height: 48px;
+}
+
+.form-control::placeholder {
+  color: var(--text-slate-500);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(124,133,109,0.15);
+}
+
+select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 44px;
+}
+
+select.form-control option {
+  background: var(--bg-dark);
+  color: var(--text-white);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.form-success.show {
+  display: block;
+}
+
+.form-success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(124,133,109,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--primary-light);
+}
+
+.form-success-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.form-success h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-white);
+  margin-bottom: 8px;
+}
+
+.form-success p {
+  font-size: 0.9375rem;
+  color: var(--text-slate-400);
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 48px 0 32px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.footer-block h4 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-slate-400);
+  margin-bottom: 16px;
+}
+
+.footer-block p,
+.footer-block a {
+  font-size: 0.9375rem;
+  color: var(--text-slate-300);
+  line-height: 1.7;
+}
+
+.footer-block a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color var(--transition);
+  cursor: pointer;
+}
+
+.footer-block a:hover {
+  color: var(--primary-light);
+}
+
+.footer-block a svg {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  color: var(--primary-light);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-copy {
+  font-size: 0.8125rem;
+  color: var(--text-slate-500);
+}
+
+.footer-site a {
+  font-size: 0.8125rem;
+  color: var(--text-slate-500);
+  transition: color var(--transition);
+  cursor: pointer;
+}
+
+.footer-site a:hover {
+  color: var(--primary-light);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--bg-card); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-slate-500); }
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav" id="nav" role="navigation" aria-label="Navigation principale">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="Nettoyage CVS - Accueil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Nettoyage CVS
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pourquoi">Pourquoi nous</a></li>
+        <li><a href="#processus">Processus</a></li>
+        <li><a href="tel:4182631523" class="nav-phone" aria-label="Appelez le 418 263-1523">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          418 263-1523
+        </a></li>
+        <li><a href="#contact" class="btn btn-cta nav-cta">Soumission gratuite</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="accueil">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1920&q=80" alt="Intérieur de maison propre et lumineuse" width="1920" height="1080" loading="eager">
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge fade-in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Service professionnel à Québec
+      </div>
+      <h1 class="fade-in fade-in-delay-1">Un espace <span class="accent">impeccable</span>, garanti.</h1>
+      <p class="hero-tagline fade-in fade-in-delay-2">Service de nettoyage professionnel, flexible et personnalisé pour les résidences et commerces de la région de Québec.</p>
+      <div class="hero-actions fade-in fade-in-delay-3">
+        <a href="tel:4182631523" class="btn btn-cta" aria-label="Appelez maintenant au 418 263-1523">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Appelez maintenant
+        </a>
+        <a href="#contact" class="btn btn-outline">Soumission gratuite</a>
+      </div>
+      <div class="hero-stats fade-in fade-in-delay-4">
+        <div class="hero-stat">
+          <span class="hero-stat-value">5+</span>
+          <span class="hero-stat-label">Services offerts</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">100%</span>
+          <span class="hero-stat-label">Satisfaction</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">Québec</span>
+          <span class="hero-stat-label">et environs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m-7-9H1m22 0h-4M4.22 4.22l3.54 3.54m8.48 8.48l3.54 3.54M4.22 19.78l3.54-3.54m8.48-8.48l3.54-3.54"/></svg>
+        Nos services
+      </div>
+      <h2 class="section-title">Des solutions de nettoyage pour chaque besoin</h2>
+      <p class="section-subtitle">Que ce soit pour votre résidence ou votre commerce, nous offrons un service adapté à vos exigences.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Service 1 -->
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Ménage résidentiel</h3>
+        <p>Nettoyage complet de votre domicile, adapté à votre rythme de vie. Entretien régulier ou ponctuel selon vos besoins.</p>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card fade-in fade-in-delay-1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <h3>Entretien commercial</h3>
+        <p>Maintenez un environnement de travail propre et professionnel pour vos employés et clients.</p>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card fade-in fade-in-delay-2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="22" height="12" rx="2"/><path d="M1 10h22"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <h3>Nettoyage après construction</h3>
+        <p>Élimination complète des résidus de construction, poussière et débris pour un espace prêt à être occupé.</p>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-card fade-in fade-in-delay-3">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Grand ménage saisonnier</h3>
+        <p>Nettoyage en profondeur pour le printemps ou l'automne. Chaque recoin de votre espace est couvert.</p>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="service-card fade-in fade-in-delay-4">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>Nettoyage de bureaux</h3>
+        <p>Un bureau propre favorise la productivité. Horaires flexibles pour ne pas perturber vos opérations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ WHY US ═══════ -->
+<section class="section why-section" id="pourquoi">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Pourquoi nous choisir
+      </div>
+      <h2 class="section-title">La confiance, au coeur de notre service</h2>
+      <p class="section-subtitle">Nous nous engageons à offrir un service irréprochable, à chaque visite.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Service personnalisé</h3>
+        <p>Chaque espace est unique. Nous adaptons notre approche à vos besoins spécifiques.</p>
+      </div>
+
+      <div class="why-card fade-in fade-in-delay-1">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3>Produits de qualité</h3>
+        <p>Nous utilisons des produits efficaces et sécuritaires pour votre environnement.</p>
+      </div>
+
+      <div class="why-card fade-in fade-in-delay-2">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Équipe fiable</h3>
+        <p>Personnel de confiance, professionnel et soucieux du détail.</p>
+      </div>
+
+      <div class="why-card fade-in fade-in-delay-3">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Satisfaction garantie</h3>
+        <p>Votre satisfaction est notre priorité. Nous nous assurons d'un résultat impeccable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PROCESS ═══════ -->
+<section class="section" id="processus">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Comment ça fonctionne
+      </div>
+      <h2 class="section-title">Simple, rapide et efficace</h2>
+      <p class="section-subtitle">En trois étapes simples, profitez d'un espace propre et frais.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-connector" aria-hidden="true"></div>
+
+      <div class="process-step fade-in">
+        <div class="process-number" aria-hidden="true">1</div>
+        <h3>Appelez-nous</h3>
+        <p>Contactez-nous par téléphone ou via notre formulaire pour nous parler de vos besoins.</p>
+      </div>
+
+      <div class="process-step fade-in fade-in-delay-1">
+        <div class="process-number" aria-hidden="true">2</div>
+        <h3>On évalue vos besoins</h3>
+        <p>Nous analysons votre espace et préparons une soumission gratuite adaptée à vos exigences.</p>
+      </div>
+
+      <div class="process-step fade-in fade-in-delay-2">
+        <div class="process-number" aria-hidden="true">3</div>
+        <h3>Résultat impeccable</h3>
+        <p>Notre équipe effectue le travail avec soin et professionnalisme. Satisfaction garantie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA / CONTACT ═══════ -->
+<section class="section cta-section" id="contact">
+  <div class="container">
+    <div class="cta-wrapper">
+      <div class="cta-info fade-in">
+        <div class="section-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Contactez-nous
+        </div>
+        <h2>Prêt pour un espace impeccable?</h2>
+        <p>Obtenez votre soumission gratuite dès aujourd'hui. Notre équipe est disponible pour répondre à toutes vos questions.</p>
+
+        <a href="tel:4182631523" class="cta-phone-block" aria-label="Appelez le 418 263-1523">
+          <div class="cta-phone-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="cta-phone-label">Appelez-nous directement</div>
+            <div class="cta-phone-number">418 263-1523</div>
+          </div>
+        </a>
+
+        <ul class="cta-perks">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Soumission gratuite et sans engagement
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Horaires flexibles, même le soir et la fin de semaine
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Service professionnel et personnalisé
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Satisfaction garantie à 100%
+          </li>
+        </ul>
+      </div>
+
+      <div class="fade-in fade-in-delay-1">
+        <form class="contact-form" id="contactForm" novalidate>
+          <h3>Demandez votre soumission gratuite</h3>
+
+          <div class="form-group">
+            <label for="name">Nom complet</label>
+            <input type="text" id="name" name="name" class="form-control" placeholder="Votre nom" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Courriel</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="votre@courriel.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Téléphone</label>
+            <input type="tel" id="phone" name="phone" class="form-control" placeholder="418 000-0000" required autocomplete="tel">
+          </div>
+
+          <div class="form-group">
+            <label for="service">Type de service</label>
+            <select id="service" name="service" class="form-control" required>
+              <option value="" disabled selected>Choisir un service</option>
+              <option value="residential">Ménage résidentiel</option>
+              <option value="commercial">Entretien commercial</option>
+              <option value="post-construction">Nettoyage après construction</option>
+              <option value="seasonal">Grand ménage saisonnier</option>
+              <option value="office">Nettoyage de bureaux</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" class="form-control" placeholder="Décrivez vos besoins..." rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-cta form-submit">
+            Envoyer ma demande
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4>Demande envoyée!</h4>
+          <p>Merci pour votre demande. Nous vous contacterons dans les plus brefs délais.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-block">
+        <h4>Téléphone</h4>
+        <a href="tel:4182631523">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          418 263-1523
+        </a>
+      </div>
+
+      <div class="footer-block">
+        <h4>Localisation</h4>
+        <p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline;width:18px;height:18px;vertical-align:middle;margin-right:6px;color:var(--primary-light)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Québec, QC
+        </p>
+      </div>
+
+      <div class="footer-block">
+        <h4>Heures</h4>
+        <p>Lundi - Vendredi: 8h - 18h</p>
+        <p>Samedi: 9h - 16h</p>
+        <p>Dimanche: Fermé</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Nettoyage CVS. Tous droits réservés.</p>
+      <div class="footer-site">
+        <a href="https://nettoyagecvs.com" target="_blank" rel="noopener noreferrer">nettoyagecvs.com</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  // ─── Navbar scroll effect ───
+  var nav = document.getElementById('nav');
+  var scrollThreshold = 40;
+
+  function onScroll() {
+    if (window.scrollY > scrollThreshold) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ─── Smooth scroll for anchor links ───
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      var id = this.getAttribute('href');
+      if (id === '#') return;
+      var target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        var navHeight = nav.offsetHeight;
+        var top = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 16;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ─── Intersection Observer for fade-in ───
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.fade-in').forEach(function(el) {
+      observer.observe(el);
+    });
+  } else {
+    // If reduced motion or no IO support, show everything
+    document.querySelectorAll('.fade-in').forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }
+
+  // ─── Form handling ───
+  var form = document.getElementById('contactForm');
+  var success = document.getElementById('formSuccess');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Basic validation
+    var name = form.querySelector('#name');
+    var email = form.querySelector('#email');
+    var phone = form.querySelector('#phone');
+    var service = form.querySelector('#service');
+
+    if (!name.value.trim() || !email.value.trim() || !phone.value.trim() || !service.value) {
+      // Focus first empty required field
+      var fields = [name, email, phone, service];
+      for (var i = 0; i < fields.length; i++) {
+        if (!fields[i].value.trim()) {
+          fields[i].focus();
+          break;
+        }
+      }
+      return;
+    }
+
+    // Hide form, show success
+    form.style.display = 'none';
+    success.classList.add('show');
+  });
+})();
+</script>
+
+</body>
+</html>
